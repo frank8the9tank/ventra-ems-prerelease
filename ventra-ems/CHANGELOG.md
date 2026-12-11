@@ -21,6 +21,7 @@
 - **Without prices the car charges at once.** When there is no price forecast, the plan uses the prices of the last days. With no prices at all, the planned cars charge straight away at full power.
 
 ### Fixed
+- **The same colours for the circle and the line.** In a device window both colour rows now offer every colour; before, the line left out the colour of the circle.
 - **The planned charging of your car fits what the car can take.** Before the car is plugged in, the plan no longer counts on more energy than fits from the car's charge level now, and the EV charger window shows the same amount as the planner. After unplugging, what was charged the last time no longer lowers what the next session needs.
 
 ## 2026.12.0
