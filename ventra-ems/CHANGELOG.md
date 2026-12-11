@@ -2,6 +2,12 @@
 
 ## Next release
 
+### New
+- **Always offer the maximum.** A new switch in the EV charger window, for a car that only charges at its full current: when the charger is on, the car always gets its maximum, and the rules only switch it on and off. Settings that no longer matter then are hidden. Over your maximum import such a charger is switched off instead of slowed down.
+- **The plan learns what your car charges with.** Ventra-EMS remembers the average power your car charges with, per charger, and plans with it. Before it knows, it plans with the minimum power, so the plan starts long and gets shorter as it learns. The planner shows the power it plans with.
+- **More from an OCPP charger.** Three optional readings in the EV charger window: the current the charger offers, the current the car draws and the power offered. A notice tells you when the charger offers less than Ventra-EMS asks, and the phases are read straight from the charger, without a test.
+- **The OCPP glue keeps the session limit at the maximum.** The OCPP EV charger glue can now also keep the charger's session current limit at its maximum while charging, so a lower limit left behind no longer holds your car back.
+
 ### Changed
 - **Clearer words everywhere.** All screens now use short, everyday words that say what something means for you: the modes are Own use, Buying, Selling and Saving for later; the grid circle says From the grid or To the grid; a device explains itself in plain words, like "On: its rules allow it" or "Waits for room on the grid"; and the Planner window says what it buys and why, like "Bought for later use" or "Waits for a lower price".
 - **Batteries charge and discharge evenly in every mode.** "Even out the charge level" now splits the same way whether the batteries charge from solar, buy or sell: by how much room each battery has, so a big battery takes more and the charge levels come together. The battery window shows exactly what Ventra-EMS does.
