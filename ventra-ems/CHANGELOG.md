@@ -3,12 +3,16 @@
 ## Next release
 
 ### New
+- **Charge a battery full by hand.** In a battery's window you can start a full charge: now, in a few hours or at a time you choose, at the power you set. The battery charges once to 100 % and then goes back to normal by itself. Your maximum import still applies.
 - **Always offer the maximum.** A new switch in the EV charger window, for a car that only charges at its full current: when the charger is on, the car always gets its maximum, and the rules only switch it on and off. Settings that no longer matter then are hidden. Over your maximum import such a charger is switched off instead of slowed down.
 - **The plan learns what your car charges with.** Ventra-EMS remembers the average power your car charges with, per charger, and plans with it. Before it knows, it plans with the minimum power, so the plan starts long and gets shorter as it learns. The planner shows the power it plans with, and the week table shows per weekday the power your car charged with.
-- **More from an OCPP charger.** Three optional readings in the EV charger window: the current the charger offers, the current the car draws and the power offered. A notice tells you when the charger offers less than Ventra-EMS asks, and the phases are read straight from the charger, without a test.
+- **More from an OCPP charger.** Three optional readings in the EV charger window: the current the charger offers, the current the car draws and the power offered. A notice tells you when the charger offers less than Ventra-EMS asks, and the current per phase is an extra check on the phase test.
 - **The OCPP glue keeps the session limit at the maximum.** The OCPP EV charger glue can now also keep the charger's session current limit at its maximum while charging, so a lower limit left behind no longer holds your car back.
+- **The phase test knows 2 phases.** The test at the start of a session now tells whether your car charges on 1, 2 or 3 phases, or that it can't tell. You choose whether it tests at the lowest current or at the charger's maximum. When it can't tell, the car gets its maximum, and the plan uses what your car charged with before, or starts long when that isn't known yet. The EV charger window shows what the test measured and why it chose.
 
 ### Changed
+- **Only the sun's part is free for a planned car.** In a quarter with a little sun, the plan now counts only the solar part as free and the rest at the grid price. So the car takes the sun when it is there and charges the rest at the cheapest moments, instead of charging fully from the grid because the sun shines a little.
+- **"Wait for steady sun" is set at the rule that uses it.** In the EV charger window it now sits in the rule group that charges on spare solar, instead of under Charging power. It is still one value for that charger.
 - **The price forecast looks like the other graphs.** "Prices coming hours" is now called "Price forecast". Its graph and the solar forecast now look like every other graph, with the values above the graph when you point at it, and they no longer need an internet connection to show.
 - **The EV charger window shows the charger's own state.** Its status tile is now called OCPP and shows the state exactly as the charger reports it, such as Preparing, Charging or SuspendedEVSE.
 - **Clearer words everywhere.** All screens now use short, everyday words that say what something means for you: the modes are Own use, Buying, Selling and Saving for later; the grid circle says From the grid or To the grid; a device explains itself in plain words, like "On: its rules allow it" or "Waits for room on the grid"; and the Planner window says what it buys and why, like "Bought for later use" or "Waits for a lower price".
@@ -23,6 +27,14 @@
 - **Without prices the car charges at once.** When there is no price forecast, the plan uses the prices of the last days. With no prices at all, the planned cars charge straight away at full power.
 
 ### Fixed
+- **A ready-by time between two quarters.** With a ready-by time like 07:05 the plan no longer counts on the quarter that runs past it, so it no longer says your car is ready when it won't be.
+- **Charging in one block stays one block.** When one block can charge your car in time, the plan now finds it, also when it is a bit dearer than a block that would be too short.
+- **Energy today after a restart.** A meter that counts up for ever no longer shows its whole total as today's energy when it was unavailable right after a restart.
+- **Another kWh meter for a device.** Choosing another combined kWh meter no longer counts the difference between the two meters as energy in or out.
+- **The settings file in two windows.** Saving the settings file no longer undoes a change made in a device window since you opened it: it tells you, and keeps your text.
+- **A new name keeps what belongs to the device.** A renamed EV charger keeps its Force power, where its energy comes from and the power it learned from your car; a battery keeps a full charge you started by hand. A new device with an old name starts clean.
+- **A reading that is not a number counts as missing.** The usual safety for missing readings now also applies to a sensor that reports something like "nan".
+- **A home battery system that keeps the grid at a target now gets the right target.** When selling, the target is what should go to the grid, solar included, so it can be more than the battery itself delivers, up to your maximum to the grid. Selling follows the plan, the house is covered first, buying no longer empties the battery when the car charges, and "Saving for later" no longer discharges it.
 - **The same colours for the circle and the line.** In a device window both colour rows now offer every colour; before, the line left out the colour of the circle.
 - **The planned charging of your car fits what the car can take.** Before the car is plugged in, the plan no longer counts on more energy than fits from the car's charge level now, and the EV charger window shows the same amount as the planner. After unplugging, what was charged the last time no longer lowers what the next session needs.
 
