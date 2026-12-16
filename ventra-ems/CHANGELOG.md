@@ -27,6 +27,8 @@
 - **Without prices the car charges at once.** When there is no price forecast, the plan uses the prices of the last days. With no prices at all, the planned cars charge straight away at full power.
 
 ### Fixed
+- **The plan only uses energy the batteries really have.** With a plan window of 36 or 48 hours, fine-tuning the plan could count on more energy than was stored, so the batteries ran empty earlier than planned.
+- **The phase test recognises a car that draws a little less than offered.** A car that takes 3.4 kW at the 6 A test is now counted as 3 phases, because 2 phases can't give that much; before it came out as "not determined". The EV charger window explains the result in plain words.
 - **A ready-by time between two quarters.** With a ready-by time like 07:05 the plan no longer counts on the quarter that runs past it, so it no longer says your car is ready when it won't be.
 - **Charging in one block stays one block.** When one block can charge your car in time, the plan now finds it, also when it is a bit dearer than a block that would be too short.
 - **Energy today after a restart.** A meter that counts up for ever no longer shows its whole total as today's energy when it was unavailable right after a restart.
