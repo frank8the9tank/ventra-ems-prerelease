@@ -11,6 +11,9 @@
 - **The phase test knows 2 phases.** The test at the start of a session now tells whether your car charges on 1, 2 or 3 phases, or that it can't tell. You choose whether it tests at the lowest current or at the charger's maximum. When it can't tell, the car gets its maximum, and the plan uses what your car charged with before, or starts long when that isn't known yet. The EV charger window shows what the test measured and why it chose.
 
 ### Changed
+- **Every graph shows five times along the bottom.** All graphs now mark their time line the same way, with five evenly spread times, so you can see at a glance when something happened or is planned.
+- **Choose which prices the price graph shows.** The Grid window's price graph has a checkbox for each market and contract price source you set up. The sources in use are shown at first; tick another one to compare it, or untick one to hide it. Your choice is remembered in that browser.
+- **The Grid window no longer has a plan card.** What the plan does is in the Planner window; the button to it is at the top of the Grid window.
 - **The Planner window starts with its overview.** The graph of the plan is now the first card; the short summary card at the top is gone, and its notices (for example no prices or no solar forecast) are shown above the graph. The table per quarter shows in every quarter how much the house uses (kWh).
 - **Only the sun's part is free for a planned car.** In a quarter with a little sun, the plan now counts only the solar part as free and the rest at the grid price. So the car takes the sun when it is there and charges the rest at the cheapest moments, instead of charging fully from the grid because the sun shines a little.
 - **"Wait for steady sun" is set at the rule that uses it.** In the EV charger window it now sits in the rule group that charges on spare solar, instead of under Charging power. It is still one value for that charger.
