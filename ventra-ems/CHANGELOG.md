@@ -1,6 +1,6 @@
 # Ventra-EMS release notes
 
-## Next release
+## 2026.12.1
 
 ### New
 - **Charge a battery full by hand.** In a battery's window you can start a full charge: now, in a few hours or at a time you choose, at the power you set. The battery charges once to 100 % and then goes back to normal by itself. Your maximum import still applies.
@@ -31,7 +31,7 @@
 - **Without prices the car charges at once.** When there is no price forecast, the plan uses the prices of the last days. With no prices at all, the planned cars charge straight away at full power.
 
 ### Fixed
-- **A car that doesn't start right away is no longer taken for full.** Some cars (for example a Renault Zoe) don't charge at the low current of the phase test, or are still asleep. Such a car was taken for full after 10 minutes and then didn't charge until it was unplugged. Now a car only counts as full after it has charged, the test tries once more at the full current, and an update of Ventra-EMS no longer restarts the test while your car charges.
+- **A car that doesn't start right away is no longer taken for full.** Some cars don't charge at the low current of the phase test, or are still asleep. Such a car was taken for full after 10 minutes and then didn't charge until it was unplugged. Now a car only counts as full after it has charged, the test tries once more at the full current, and an update of Ventra-EMS no longer restarts the test while your car charges.
 - **The plan only uses energy the batteries really have.** With a plan window of 36 or 48 hours, fine-tuning the plan could count on more energy than was stored, so the batteries ran empty earlier than planned.
 - **The phase test recognises a car that draws a little less than offered.** A car that takes 3.4 kW at the 6 A test is now counted as 3 phases, because 2 phases can't give that much; before it came out as "not determined". The EV charger window explains the result in plain words.
 - **A ready-by time between two quarters.** With a ready-by time like 07:05 the plan no longer counts on the quarter that runs past it, so it no longer says your car is ready when it won't be.
