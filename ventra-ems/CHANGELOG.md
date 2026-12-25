@@ -1,5 +1,10 @@
 # Ventra-EMS release notes
 
+## Next release
+
+### New
+- **Buy or sell more, or less, than the plan.** A new card at the top of the Planner window lets you choose the level of the batteries by a time, for buying and for selling separately, in % or kWh. A mark shows where the plan would be by itself. Before you apply it you see what it does: how much more is bought or sold, what it costs or saves, and when. The plan then picks the best moments, also past the buy and sell limits you set, and says so when it can't get there in time. It is once: after that time the plan is automatic again.
+
 ## 2026.12.1
 
 ### New
